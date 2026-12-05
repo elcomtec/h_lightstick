@@ -41,6 +41,16 @@
       th {
         background-color: #f5f5f5;
       }
+      .subtel-info {
+        text-align: center;
+      }
+      .subtel-content {
+        display: inline-block;
+        max-width: 100%;
+        text-align: left;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
     </style>
   </head>
   <body>
@@ -56,7 +66,7 @@
 
     <table id="info-table">
       <tr>
-        <th>Certification No</th>
+        <th>Certification Info</th>
         <th>Logo</th>
       </tr>
     </table>
@@ -110,9 +120,42 @@
             table.appendChild(row);
           }
 
-          // ✅ 모든 행 높이 동일하게 맞춤
+          const subtelRow = document.createElement("tr");
+          subtelRow.className = "subtel-row";
+          subtelRow.innerHTML = `
+            <td class="subtel-info" lang="es">
+              <div class="subtel-content">
+              <p><strong>A. Información comercial del equipo y del fabricante o importador en Chile.</strong></p>
+              <p>- Fecha: 02 de diciembre de 2026</p>
+              <p>- Nombre comercial del equipo: CORTIS OFFICIAL LIGHT STICK</p>
+              <p>- Fabricante: FANLIGHT Co., Ltd.</p>
+              <p>- Sitio web: <a href="https://www.fanlight.com/ko/">https://www.fanlight.com/ko/</a></p>
+              <p>- Consulte el código QR ubicado en el exterior de la caja del embalaje para obtener información sobre el importador.</p>
+              <p><strong>B. Especificaciones técnicas del equipo.</strong></p>
+              <p>- Tipo de equipo: Light Stick (Bastón luminoso)</p>
+              <p>- Marca: HYBE</p>
+              <p>- Modelo: HYBECOROLSV101</p>
+              <p>- Tecnología o modulación: GFSK, O-QPSK</p>
+              <p>- Frecuencias: 2402 MHz ~ 2480 MHz</p>
+              <p>- Ganancia de antena: 3.83 dBi (PK)</p>
+              <p>- EIRP: -4.01 dBm</p>
+              <p>- Módulos: TLSR8278F1KET48 (en caso de que los informes de ensayo no muestren el producto final)</p>
+              <p>- Informe de ensayo.</p>
+              <ul>
+                <li><a href="images/HYBECOROLSV101%20_%20FCC%20Part%2015%20Subpart%20B%20SDoC%20REPORT%20_%202606-0064%20_%20진본.pdf" target="_blank" rel="noopener noreferrer">FCC Part 15 Subpart B SDoC Report (2606-0064) — PDF</a></li>
+                <li><a href="images/(HYBECOROLSV101)_RF%20Test%20Report(DTS-LE)_FCC_ISED_(DRTFCC2607-0075).pdf" target="_blank" rel="noopener noreferrer">RF Test Report (DTS-LE), FCC / ISED (DRTFCC2607-0075) — PDF</a></li>
+                <li><a href="images/(HYBECOROLSV101)_RF%20Test%20Report(DTS-ZIGBEE)_FCC_ISED_(DRTFCC2607-0076).pdf" target="_blank" rel="noopener noreferrer">RF Test Report (DTS-ZIGBEE), FCC / ISED (DRTFCC2607-0076) — PDF</a></li>
+                <li><a href="images/29350-26%20GRANT.pdf" target="_blank" rel="noopener noreferrer">29350-26 GRANT — PDF</a></li>
+              </ul>
+              </div>
+            </td>
+            <td><strong>Chile SUBTEL</strong></td>
+          `;
+          table.appendChild(subtelRow);
+
+          // 긴 SUBTEL 상세 행을 제외한 기존 행 높이를 동일하게 맞춤
           function setUniformRowHeight() {
-            const rows = table.querySelectorAll("tr");
+            const rows = table.querySelectorAll("tr:not(.subtel-row)");
             let maxHeight = 0;
             rows.forEach((row) => {
               row.style.height = "auto"; // 초기화
