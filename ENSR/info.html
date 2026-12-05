@@ -41,6 +41,16 @@
       th {
         background-color: #f5f5f5;
       }
+      .subtel-info {
+        text-align: center;
+      }
+      .subtel-content {
+        display: inline-block;
+        max-width: 100%;
+        text-align: left;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
     </style>
   </head>
   <body>
@@ -56,7 +66,7 @@
 
     <table id="info-table">
       <tr>
-        <th>Certification No</th>
+        <th>Certification Info</th>
         <th>Logo</th>
       </tr>
     </table>
@@ -110,9 +120,42 @@
             table.appendChild(row);
           }
 
-          // ✅ 모든 행 높이 동일하게 맞춤
+          const subtelRow = document.createElement("tr");
+          subtelRow.className = "subtel-row";
+          subtelRow.innerHTML = `
+            <td class="subtel-info" lang="es">
+              <div class="subtel-content">
+                <p><strong>A. Información comercial del equipo y del fabricante o importador en Chile.</strong></p>
+                <p>- Fecha: 18 de noviembre de 2026</p>
+                <p>- Nombre comercial del equipo: ENHYPEN OFFICIAL LIGHT STICK VER.2</p>
+                <p>- Fabricante: ELCOMTEC Co.,Ltd</p>
+                <p>- Sitio web: <a href="https://www.elcomtec.co.kr/">https://www.elcomtec.co.kr/</a></p>
+                <p>- Consulte el código QR ubicado en el exterior de la caja del embalaje para obtener información sobre el importador.</p>
+                <p><strong>B. Especificaciones técnicas del equipo.</strong></p>
+                <p>- Tipo de equipo: Light Stick (Varita luminosa oficial)</p>
+                <p>- Marca: HYBE</p>
+                <p>- Modelo: ENHNN26JOS901NN0</p>
+                <p>- Tecnología o modulación: GFSK, O-QPSK</p>
+                <p>- Frecuencias: 2402 MHz ~ 2480 MHz</p>
+                <p>- Ganancia de antena: 3.65 dBi (PK)</p>
+                <p>- EIRP: -10.27 dBm</p>
+                <p>- Módulos: TLSR8278F1KET48 (en caso de que los informes de ensayo no incluyan el producto final)</p>
+                <p>- Informe de ensayo.</p>
+                <ul>
+                  <li><a href="images/ENHNO24JOS901NN0_15692-24%20GRANT.pdf" target="_blank" rel="noopener noreferrer">15692-24 GRANT — PDF</a></li>
+                  <li><a href="images/(ENHNO24JOS901NN0)_RF%20Test%20Report(ZIGBEE)_FCC_ISED_(DRTFCC2408-0096(2)).pdf" target="_blank" rel="noopener noreferrer">RF Test Report (ZIGBEE), FCC / ISED (DRTFCC2408-0096(2)) — PDF</a></li>
+                  <li><a href="images/ENHNO24JOS901NN0%20_%20FCC%20SDoC%20%2B%20ICES%20KOLAS%20Report%20_%202408-0114(2)%20_%20진본.pdf" target="_blank" rel="noopener noreferrer">FCC SDoC + ICES KOLAS Report (2408-0114(2)) — PDF</a></li>
+                  <li><a href="images/(ENHNO24JOS901NN0)_RF%20Test%20Report(DTS-LE)_FCC_ISED_(DRTFCC2408-0095(2)).pdf" target="_blank" rel="noopener noreferrer">RF Test Report (DTS-LE), FCC / ISED (DRTFCC2408-0095(2)) — PDF</a></li>
+                </ul>
+              </div>
+            </td>
+            <td><strong>Chile SUBTEL</strong></td>
+          `;
+          table.appendChild(subtelRow);
+
+          // 긴 SUBTEL 상세 행을 제외한 기존 행 높이를 동일하게 맞춤
           function setUniformRowHeight() {
-            const rows = table.querySelectorAll("tr");
+            const rows = table.querySelectorAll("tr:not(.subtel-row)");
             let maxHeight = 0;
             rows.forEach((row) => {
               row.style.height = "auto"; // 초기화
